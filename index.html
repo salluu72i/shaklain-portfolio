@@ -40,7 +40,7 @@
     .portrait-inner:before{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(214,183,122,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(214,183,122,.025),0 0 0 70px rgba(214,183,122,.02)}
     .initials{font-family:var(--serif);font-size:112px;color:var(--accent);line-height:1;z-index:1}
     .portrait-note{z-index:1;color:#a7a8ad;font-size:10px;letter-spacing:.17em;text-transform:uppercase;margin-top:20px}
-    .portrait-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}
+    .portrait-img{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
     section{padding:105px 0;border-top:1px solid var(--line)}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
     .kicker{color:var(--accent);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
@@ -123,7 +123,6 @@
       </nav>
     </div>
   </header>
-
   <main>
     <div class="wrap hero" id="home">
       <div class="reveal">
@@ -137,14 +136,12 @@
       </div>
       <div class="portrait reveal" aria-label="Portrait placeholder">
         <div class="portrait-inner">
-  <img class="portrait-img"src="https://raw.githubusercontent.com/salluu72i/shaklain-portfolio/main/WhatsApp%20Image%202026-11-23%20at%2019.58.20%20copy.jpeg"
-    alt="Portrait of Shaqlain">
-  <div class="initials" style="display:none;">S.</div>
-  <div class="portrait-note" style="display:none;">Your photograph goes here</div>
-       </div>
+          <img class="portrait-img" src="./WhatsApp%20Image%202026-11-23%20at%2019.58.20%20copy.jpeg" alt="Portrait of Shaqlain">
+          <div class="initials" style="display:none;">S.</div>
+          <div class="portrait-note" style="display:none;">Your photograph goes here</div>
+        </div>
       </div>
     </div>
-
     <section id="about">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="kicker">01 / The person</div><h2>A little about me.</h2></div><p class="section-intro">A mix of creative thinking and technical curiosity — with plenty left to build.</p></div>
@@ -162,7 +159,6 @@
         </div>
       </div>
     </section>
-
     <section id="skills">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="kicker">02 / What I'm exploring</div><h2>Skills & interests.</h2></div><p class="section-intro">An evolving toolkit. These are areas I'm actively learning, practising and building with.</p></div>
@@ -173,7 +169,6 @@
         </div>
       </div>
     </section>
-
     <section id="work">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="kicker">03 / Things in progress</div><h2>Projects & ventures.</h2></div><p class="section-intro">A selection of concepts and initiatives I've explored. Project status can be updated as each one develops.</p></div>
@@ -185,7 +180,6 @@
         </div>
       </div>
     </section>
-
     <section id="films">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="kicker">04 / Visual storytelling</div><h2>Film & video projects.</h2></div><p class="section-intro">Cinematic ideas, atmosphere and stories in development — inspired by grounded details and big questions.</p></div>
@@ -196,7 +190,6 @@
         </div>
       </div>
     </section>
-
     <section id="portfolio">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="kicker">05 / The journey</div><h2>Portfolio & milestones.</h2></div><p class="section-intro">A living record of learning, experiments and work. More case studies and finished pieces will be added here.</p></div>
@@ -207,7 +200,6 @@
         </div>
       </div>
     </section>
-
     <section id="contact">
       <div class="wrap">
         <div class="contact reveal">
@@ -224,9 +216,7 @@
       </div>
     </section>
   </main>
-
   <footer><div class="wrap"><span>©️ <span id="year"></span> Shaqlain</span><span>Made with curiosity & intention.</span></div></footer>
-
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
@@ -239,7 +229,6 @@
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
-
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
