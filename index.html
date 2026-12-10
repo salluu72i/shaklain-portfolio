@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="The personal portfolio of Shaqlain — web development, AI, data science and filmmaking.">
+  <title>Shaqlain — Creator, Builder & Filmmaker</title>
+  <style>
+    :root{
+      --bg:#08090b;--panel:#101216;--panel2:#15181e;--text:#f3f3f0;
+      --muted:#9b9da5;--line:rgba(255,255,255,.11);--accent:#d6b77a;
+      --max:1120px;--serif:Georgia,"Times New Roman",serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 8%,rgba(167,135,83,.10),transparent 34%),radial-gradient(ellipse at 8% 45%,rgba(70,80,110,.08),transparent 38%)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{position:sticky;top:0;z-index:10;background:rgba(8,9,11,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:25px;align-items:center;color:#c4c5c9;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+    .nav-links a:hover,.text-link:hover{color:var(--accent)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px}
+    .hero{min-height:calc(100vh - 74px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:70px;padding:82px 0 95px}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(52px,8vw,104px);line-height:.98;letter-spacing:-.065em;margin:24px 0 22px;font-weight:650}
+    h1 em{font-family:var(--serif);font-weight:400;color:var(--accent)}
+    .lead{max-width:580px;color:#b3b5bc;font-size:17px;line-height:1.85}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:3px;border:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+    .btn.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+    .btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+    .portrait{position:relative;max-width:410px;width:100%;justify-self:end;aspect-ratio:4/5;border:1px solid rgba(214,183,122,.32);padding:12px}
+    .portrait-inner{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:linear-gradient(145deg,#1d2027,#0c0d10 65%);position:relative}
+    .portrait-inner:before{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(214,183,122,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(214,183,122,.025),0 0 0 70px rgba(214,183,122,.02)}
+    .initials{font-family:var(--serif);font-size:112px;color:var(--accent);line-height:1;z-index:1}
+    .portrait-note{z-index:1;color:#a7a8ad;font-size:10px;letter-spacing:.17em;text-transform:uppercase;margin-top:20px}
+    .portrait-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}
+    section{padding:105px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
+    .kicker{color:var(--accent);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+    h2{font-size:clamp(34px,5vw,57px);letter-spacing:-.05em;line-height:1.05;margin:12px 0 0}
+    .section-intro{max-width:390px;color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px}
+    .about-copy{font-family:var(--serif);font-size:clamp(23px,3vw,34px);line-height:1.45;color:#e4e1da}
+    .about-details{color:var(--muted);font-size:15px}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+    .fact{border-top:1px solid var(--line);padding-top:13px}
+    .fact strong{display:block;color:var(--text);font-size:13px}
+    .fact span{font-size:12px;color:var(--muted)}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill{padding:25px;background:linear-gradient(145deg,#14171c,#0d0f12);border:1px solid var(--line);min-height:190px}
+    .skill-no{font-size:11px;color:var(--accent);letter-spacing:.15em}
+    .skill h3{font-size:20px;margin:28px 0 8px}
+    .skill p{font-size:13px;color:var(--muted);margin:0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:230px;position:relative;overflow:hidden;transition:.25s}
+    .project:hover{transform:translateY(-4px);border-color:rgba(214,183,122,.45)}
+    .project:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(214,183,122,.09);border-radius:50%;right:-65px;bottom:-90px}
+    .tag{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.17em}
+    .project h3{font-size:24px;letter-spacing:-.03em;margin:17px 0 8px}
+    .project p{color:var(--muted);font-size:13px;max-width:440px;margin:0}
+    .status{display:inline-block;margin-top:22px;font-size:10px;color:#c4c5c9;border:1px solid var(--line);padding:5px 9px;text-transform:uppercase;letter-spacing:.1em}
+    .film-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .film{aspect-ratio:4/5;background:linear-gradient(155deg,#28231c,#111318 60%,#08090b);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .film:before{content:"";position:absolute;inset:12px;border:1px solid rgba(214,183,122,.15);pointer-events:none}
+    .film small{color:var(--accent);font-size:10px;letter-spacing:.2em;text-transform:uppercase;z-index:1}
+    .film h3{font-family:var(--serif);font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.05;margin:0;z-index:1}
+    .film span{font-size:10px;color:#a5a6aa;letter-spacing:.14em;text-transform:uppercase;z-index:1}
+    .achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .achievement{border-top:1px solid var(--accent);padding:18px 5px}
+    .achievement strong{font-size:16px;display:block}
+    .achievement p{color:var(--muted);font-size:12px;margin:7px 0 0}
+    .contact{background:linear-gradient(130deg,#151619,#0c0d10);border:1px solid var(--line);padding:clamp(28px,6vw,65px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+    .contact h2{max-width:600px}
+    .contact p{color:var(--muted);max-width:500px}
+    .socials{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}
+    .socials a{font-size:11px;color:#c8c9cc;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--line);padding-bottom:5px}
+    footer{padding:28px 0;color:#777982;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 34px,var(--max))}
+      .nav-inner{height:64px}.menu{display:block}
+      .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#0b0c0f;padding:20px 24px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .nav-links.open{display:flex}
+      .hero{grid-template-columns:1fr;gap:42px;padding:70px 0}
+      .portrait{justify-self:start;max-width:340px}
+      section{padding:76px 0}
+      .section-head{display:block}.section-intro{margin-top:18px}
+      .about-grid{grid-template-columns:1fr;gap:25px}
+      .skills{grid-template-columns:1fr 1fr}
+      .project-grid{grid-template-columns:1fr}
+      .film-strip{grid-template-columns:1fr 1fr}
+      .film:last-child{display:none}
+      .achievement-grid{grid-template-columns:1fr 1fr}
+      .contact{grid-template-columns:1fr}
+      footer .wrap{flex-direction:column}
+    }
+    @media(max-width:420px){.skills{grid-template-columns:1fr}.film-strip{grid-template-columns:1fr 1fr}.facts{gap:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <!-- QUICK CUSTOMIZATION:
+       1) Replace "Shaqlain" and the about text with your preferred details.
+       2) Add your photo URL to the img element below and change display:none to display:block.
+       3) Replace 91XXXXXXXXXX with your WhatsApp number (country code, no + or spaces).
+       4) Replace # placeholders in social links with your real profile URLs.
+  -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">SHAQ<span>.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#films">Films</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Independent creator · Builder · Filmmaker</div>
+        <h1>Ideas into<br><em>impact.</em></h1>
+        <p class="lead">I'm Shaqlain — curious about technology, drawn to storytelling, and always exploring how thoughtful ideas can become real-world experiences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work</a>
+          <a class="btn" href="#contact">Get in touch ↗️</a>
+        </div>
+      </div>
+      <div class="portrait reveal" aria-label="Portrait placeholder">
+        <div class="portrait-inner">
+          <img class="portrait-img" src="YOUR-PHOTO-URL-HERE" alt="Portrait of Shaqlain">
+          <div class="initials">S.</div>
+          <div class="portrait-note">Your photograph goes here</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">01 / The person</div><h2>A little about me.</h2></div><p class="section-intro">A mix of creative thinking and technical curiosity — with plenty left to build.</p></div>
+        <div class="about-grid reveal">
+          <div class="about-copy">I like learning by making — experimenting with digital products, exploring new technology, and finding stories worth telling.</div>
+          <div class="about-details">
+            My interests sit at the intersection of web development, AI, data science and filmmaking. I enjoy turning rough ideas into clear concepts, learning new tools, and building projects that can be useful to people.
+            <div class="facts">
+              <div class="fact"><strong>Based in</strong><span>Kishanganj, Bihar, India</span></div>
+              <div class="fact"><strong>What drives me</strong><span>Curiosity & independence</span></div>
+              <div class="fact"><strong>Creative focus</strong><span>Film & visual storytelling</span></div>
+              <div class="fact"><strong>Tech focus</strong><span>Web, AI & data</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">02 / What I'm exploring</div><h2>Skills & interests.</h2></div><p class="section-intro">An evolving toolkit. These are areas I'm actively learning, practising and building with.</p></div>
+        <div class="skills">
+          <article class="skill reveal"><div class="skill-no">01 — DIGITAL</div><h3>Web Development</h3><p>Building responsive websites, exploring frontend workflows and learning how digital products come together.</p></article>
+          <article class="skill reveal"><div class="skill-no">02 — EMERGING TECH</div><h3>AI & Data Science</h3><p>Exploring artificial intelligence, data-driven thinking and practical ways technology can solve problems.</p></article>
+          <article class="skill reveal"><div class="skill-no">03 — STORYTELLING</div><h3>Filmmaking & Editing</h3><p>Developing ideas, visual language, cinematic mood and stories that stay with the viewer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">03 / Things in progress</div><h2>Projects & ventures.</h2></div><p class="section-intro">A selection of concepts and initiatives I've explored. Project status can be updated as each one develops.</p></div>
+        <div class="project-grid">
+          <article class="project reveal"><div class="tag">Community · Digital product</div><h3>Seemanchal Connect</h3><p>A community-focused social platform concept for the Seemanchal region, bringing local connections, groups and opportunities into one place.</p><span class="status">Product concept</span></article>
+          <article class="project reveal"><div class="tag">Mobility · App concept</div><h3>LiftBuddy</h3><p>A driver-focused connection concept designed around useful contacts, profiles and trust between people on the road.</p><span class="status">App concept</span></article>
+          <article class="project reveal"><div class="tag">Local business · Services</div><h3>Prime Digital Centre</h3><p>A local digital-services and cyber cafe business idea focused on helping people access everyday online services.</p><span class="status">Business idea</span></article>
+          <article class="project reveal"><div class="tag">Education · Web</div><h3>IGNOU Admission Help Desk</h3><p>A simple online information and assistance concept to make admission-related guidance easier to find.</p><span class="status">Web project</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="films">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">04 / Visual storytelling</div><h2>Film & video projects.</h2></div><p class="section-intro">Cinematic ideas, atmosphere and stories in development — inspired by grounded details and big questions.</p></div>
+        <div class="film-strip">
+          <article class="film reveal"><small>Short film · Concept</small><h3>11<br>Minutes</h3><span>Time · Tension · Choice</span></article>
+          <article class="film reveal"><small>Film project · Concept</small><h3>Fanaat</h3><span>Story in development</span></article>
+          <article class="film reveal"><small>Film project · Concept</small><h3>Last<br>Seen</h3><span>Mystery · Human drama</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">05 / The journey</div><h2>Portfolio & milestones.</h2></div><p class="section-intro">A living record of learning, experiments and work. More case studies and finished pieces will be added here.</p></div>
+        <div class="achievement-grid">
+          <div class="achievement reveal"><strong>Building digital ideas</strong><p>Exploring app and website concepts from the first sketch to a working direction.</p></div>
+          <div class="achievement reveal"><strong>Learning by doing</strong><p>Hands-on practice with development tools, product workflows and creative software.</p></div>
+          <div class="achievement reveal"><strong>Finding my visual voice</strong><p>Developing an interest in cinematic storytelling, editing and visual composition.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div><div class="kicker">06 / Say hello</div><h2>Have an idea? Let's make it real.</h2><p>Open to meaningful conversations, creative collaborations and interesting projects.</p>
+            <div class="socials">
+              <a href="#" target="_blank" rel="noreferrer">Instagram ↗️</a>
+              <a href="#" target="_blank" rel="noreferrer">YouTube ↗️</a>
+              <a href="#" target="_blank" rel="noreferrer">LinkedIn ↗️</a>
+              <a href="#" target="_blank" rel="noreferrer">GitHub ↗️</a>
+            </div>
+          </div>
+          <a class="btn primary" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noreferrer">WhatsApp me ↗️</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>©️ <span id="year"></span> Shaqlain</span><span>Made with curiosity & intention.</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
